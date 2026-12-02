@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анна Малашняк — онлайн-курсы, ИИ в обучении, дизайн</title>
+<meta name="description" content="Разрабатываю онлайн-курсы и тренажёры, внедряю ИИ в обучение и бизнес. Бренд-дизайнер и преподаватель дизайна.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16161d; --muted:#5d5d6b; --paper:#f6f3ee; --card:#ffffff;
+  --accent:#ff5b2e; --accent2:#3b4cff; --mint:#c9f0dc; --sun:#ffe08a; --lilac:#ddd6ff;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.15;letter-spacing:-.01em}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(246,243,238,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(22,22,29,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Unbounded;font-weight:800;font-size:18px;text-decoration:none}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:500;font-size:15px}
+nav ul a{text-decoration:none;opacity:.75}
+nav ul a:hover{opacity:1}
+
+/* hero */
+.hero{padding:88px 0 72px}
+.tag{display:inline-block;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid rgba(22,22,29,.1);font-size:14px;font-weight:500;margin-bottom:28px}
+.tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2bb673;margin-right:8px;vertical-align:1px}
+.hero h1{font-size:clamp(38px,6.2vw,76px);font-weight:800;max-width:980px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1 i{font-style:normal;color:var(--accent2)}
+.hero p{font-size:20px;color:var(--muted);max-width:640px;margin-top:28px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-block;padding:15px 26px;border-radius:99px;font-weight:700;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--ink);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.fact{background:var(--card);border-radius:var(--radius);padding:24px}
+.fact b{font-family:Unbounded;font-size:34px;display:block}
+.fact span{color:var(--muted);font-size:15px}
+
+/* sections */
+section{padding:72px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,3.6vw,44px)}
+.sec-head p{color:var(--muted);max-width:420px}
+.num{font-family:Unbounded;font-size:14px;color:var(--accent);display:block;margin-bottom:10px}
+
+/* cases */
+.case{display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:var(--card);border-radius:28px;overflow:hidden;margin-bottom:24px}
+.case:nth-child(even) .cover{order:2}
+.cover{min-height:340px;position:relative;display:flex;align-items:flex-end;padding:28px;overflow:hidden}
+.cover .label{position:relative;z-index:1;background:rgba(255,255,255,.9);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700}
+.body{padding:40px}
+.body h3{font-size:26px;margin-bottom:14px}
+.body p{color:var(--muted);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--paper)}
+.body ul{list-style:none;margin-top:8px}
+.body li{padding-left:22px;position:relative;margin-bottom:8px}
+.body li::before{content:"→";position:absolute;left:0;color:var(--accent)}
+.result{margin-top:20px;padding:16px 18px;border-radius:16px;background:var(--mint);font-weight:600}
+
+/* cover art */
+.c-console{background:#14141c}
+.c-console pre{position:absolute;inset:28px 28px 70px;font:14px/1.7 ui-monospace,Menlo,monospace;color:#c9cbe0;white-space:pre-wrap}
+.c-console .ok{color:#4fe39a}.c-console .no{color:#ff7a59}.c-console .dim{color:#6c6f8a}
+.c-course{background:var(--lilac)}
+.c-course .stack{position:absolute;left:36px;right:36px;top:36px;display:grid;gap:12px}
+.c-course .row{background:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(59,76,255,.08)}
+.c-course .dot{width:28px;height:28px;border-radius:8px;flex:none}
+.c-ai{background:var(--sun)}
+.c-ai .bubble{position:absolute;max-width:70%;padding:12px 16px;border-radius:18px;font-size:14px;font-weight:600;background:#fff}
+.c-ai .b1{top:36px;left:32px;border-bottom-left-radius:4px}
+.c-ai .b2{top:110px;right:32px;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.c-ai .b3{top:200px;left:32px;border-bottom-left-radius:4px}
+
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:var(--card);border-radius:var(--radius);padding:30px}
+.svc .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;margin-bottom:20px}
+.svc h3{font-size:19px;margin-bottom:10px}
+.svc p{color:var(--muted);font-size:16px}
+
+/* design */
+.dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.dcard{border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.dcard .art{height:220px;position:relative;overflow:hidden}
+.dcard .txt{padding:22px 24px 26px}
+.dcard h3{font-size:19px;margin-bottom:6px}
+.dcard p{color:var(--muted);font-size:15px}
+.a1{background:linear-gradient(135deg,#ff6f3c,#ff2e8a)}
+.a1::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:28px solid rgba(255,255,255,.85);right:-30px;bottom:-50px}
+.a1::before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#fff3;left:40px;top:40px}
+.a2{background:#1f2a44}
+.a2::before{content:"";position:absolute;inset:40px 50% 40px 40px;background:var(--sun);border-radius:12px}
+.a2::after{content:"";position:absolute;inset:70px 40px 70px 56%;background:#4fe39a;border-radius:12px}
+.a3{background:#e9e2d6}
+.a3::before{content:"";position:absolute;left:50%;top:50%;width:120px;height:160px;transform:translate(-50%,-50%);border:3px solid var(--ink);border-radius:60px 60px 0 0}
+.a3::after{content:"";position:absolute;left:50%;top:50%;width:60px;height:3px;background:var(--ink);transform:translate(-50%,30px)}
+.a4{background:var(--accent2)}
+.a4::before{content:"";position:absolute;left:40px;top:50%;width:70%;height:14px;background:#fff;border-radius:99px;transform:translateY(-30px)}
+.a4::after{content:"";position:absolute;left:40px;top:50%;width:45%;height:14px;background:#fff8;border-radius:99px;transform:translateY(6px)}
+
+/* teach */
+.timeline{background:var(--card);border-radius:28px;padding:16px 36px}
+.tl{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid rgba(22,22,29,.08)}
+.tl:last-child{border:none}
+.tl .y{font-family:Unbounded;font-weight:600;color:var(--accent2)}
+.tl h3{font-family:Manrope;font-size:18px;font-weight:700}
+.tl p{color:var(--muted);font-size:15px}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;border-radius:36px;padding:64px 56px;margin:40px 0 72px}
+.contact h2{font-size:clamp(30px,4.4vw,54px);max-width:760px}
+.contact p{color:#b9b9c7;margin-top:18px;max-width:560px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.links a{padding:14px 22px;border-radius:99px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
+.links a.ghost{background:transparent;color:#fff;border:2px solid #fff4}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 40px}
+
+@media (max-width:860px){
+  nav ul{display:none}
+  .facts,.grid3,.dgrid{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr}
+  .case:nth-child(even) .cover{order:0}
+  .cover{min-height:280px}
+  .body{padding:28px}
+  .tl{grid-template-columns:1fr;gap:4px}
+  .contact{padding:44px 28px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">Анна<span>.</span>М</a>
+    <ul>
+      <li><a href="#cases">Кейсы</a></li>
+      <li><a href="#services">Чем помогу</a></li>
+      <li><a href="#design">Дизайн</a></li>
+      <li><a href="#teaching">Преподавание</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">Открыта к удалённой работе и проектам</div>
+    <h1>Делаю онлайн-обучение <em>понятным</em>, а ИИ — <i>полезным</i></h1>
+    <p>Анна Малашняк. Разрабатываю онлайн-курсы и тренажёры, внедряю ИИ в обучение и бизнес. Смотрю на это глазами бренд-дизайнера и преподавателя дизайна.</p>
+    <div class="btns">
+      <a class="btn primary" href="#cases">Смотреть кейсы</a>
+      <a class="btn" href="https://t.me/tukanna">Написать в Telegram</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>70+</b><span>студентов готовятся к демоэкзамену на моём тренажёре</span></div>
+      <div class="fact"><b>8+ лет</b><span>в графическом и бренд-дизайне</span></div>
+      <div class="fact"><b>4 года</b><span>преподавания дизайна в колледжах и доп. образовании</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">01</span><h2>Кейсы: онлайн-обучение и ИИ</h2></div>
+      <p>Реальные проекты в Хекслет Колледже (АО «Эдутех»): от методики до готового курса в Moodle.</p>
+    </div>
+
+    <article class="case">
+      <!-- Сюда позже: скриншот тренажёра -->
+      <div class="cover c-console">
+<pre><span class="dim">$ проверка: Модуль 1</span>
+<span class="ok">✓</span> имя хоста задано верно
+<span class="ok">✓</span> адресация по таблице
+<span class="no">✗</span> маршрут по умолчанию не настроен
+<span class="dim">  подсказка доступна после 3 попыток</span>
+<span class="ok">✓</span> пользователь создан
+<span class="dim">итог: 3 / 4 требования</span></pre>
+        <span class="label">Тренажёр демоэкзамена</span>
+      </div>
+      <div class="body">
+        <h3>Тренажёр подготовки к демоэкзамену с ИИ-проверкой</h3>
+        <p>Онлайн-тренажёр для студентов направления «Сетевое и системное администрирование». Цель — чтобы даже студент без подготовки смог разобраться и сдать экзамен.</p>
+        <ul>
+          <li>Практика по шагам: задание экзамена → пример → своё решение в поле, похожем на командную строку</li>
+          <li>Автоматическая проверка с ответом в стиле консоли: что выполнено, а что нет</li>
+          <li>Нейросеть сверяет отчёт студента с состоянием учебного стенда</li>
+          <li>Тренировка отчёта и пробный экзамен по критериям оценки</li>
+        </ul>
+        <div class="chips"><span class="chip">Moodle</span><span class="chip">SCORM</span><span class="chip">ИИ-проверка</span><span class="chip">Методика</span></div>
+        <div class="result">Тренажёр запущен — на нём занимаются 70+ студентов</div>
+      </div>
+    </article>
+
+    <article class="case">
+      <!-- Сюда позже: скриншот курса в Moodle -->
+      <div class="cover c-course">
+        <div class="stack">
+          <div class="row"><span class="dot" style="background:#ff5b2e"></span>Раздел 1. Теория и справочник</div>
+          <div class="row"><span class="dot" style="background:#3b4cff"></span>Практическое занятие</div>
+          <div class="row"><span class="dot" style="background:#2bb673"></span>Контрольная точка</div>
+          <div class="row"><span class="dot" style="background:#ffc23d"></span>Инструкция для преподавателя</div>
+        </div>
+        <span class="label">Курсы в Moodle</span>
+      </div>
+      <div class="body">
+        <h3>Разработка онлайн-курсов в Moodle</h3>
+        <p>Курсы под рабочие программы колледжа — от структуры и материалов до вычитки с преподавателями-экспертами и запуска.</p>
+        <ul>
+          <li>Курсы для специальности «Спорт»: врачебный контроль и ЛФК, антидопинговое обеспечение и другие</li>
+          <li>Курс теории к демоэкзамену для программистов: PostgreSQL, Django — понятным языком, по шагам</li>
+          <li>Единая структура, карточки курсов, инструкции для преподавателей</li>
+          <li>Подходит и для занятий с преподавателем, и для самостоятельного изучения</li>
+        </ul>
+        <div class="chips"><span class="chip">Moodle</span><span class="chip">Git</span><span class="chip">Работа с экспертами</span><span class="chip">UX обучения</span></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="cover c-ai">
+        <div class="bubble b1">Как ИИ может помочь моей онлайн-школе?</div>
+        <div class="bubble b2">Проверка заданий, ответы студентам 24/7 и черновики уроков</div>
+        <div class="bubble b3">А с чего начать?</div>
+        <span class="label">ИИ в обучении и бизнесе</span>
+      </div>
+      <div class="body">
+        <h3>Внедрение ИИ в обучение и бизнес</h3>
+        <p>Помогаю понять, где нейросети реально экономят время, и встроить их в работу без хаоса.</p>
+        <ul>
+          <li>Автоматическая проверка заданий с помощью нейросетей</li>
+          <li>Промпты и сценарии для преподавателей и методистов</li>
+          <li>Чат-боты-помощники для онлайн-школ и малого бизнеса</li>
+          <li>Обучение команды работе с ИИ-инструментами</li>
+        </ul>
+        <div class="chips"><span class="chip">Промпты</span><span class="chip">Чат-боты</span><span class="chip">Автоматизация</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">02</span><h2>Чем могу помочь</h2></div>
+    </div>
+    <div class="grid3">
+      <div class="svc"><div class="ico" style="background:var(--lilac)">📚</div><h3>Онлайн-курс под ключ</h3><p>Структура, учебные материалы, задания и сборка курса в Moodle или другой платформе.</p></div>
+      <div class="svc"><div class="ico" style="background:var(--sun)">🤖</div><h3>ИИ для школы или бизнеса</h3><p>Найду задачи, которые можно отдать нейросети, и настрою процесс вместе с командой.</p></div>
+      <div class="svc"><div class="ico" style="background:var(--mint)">🎯</div><h3>Тренажёры и проверка</h3><p>Интерактивная практика с автопроверкой и понятной обратной связью для студентов.</p></div>
+      <div class="svc"><div class="ico" style="background:#ffd9cc">✏️</div><h3>Дизайн учебных материалов</h3><p>Презентации, визуальный стиль курса, понятная подача сложных тем.</p></div>
+      <div class="svc"><div class="ico" style="background:#d6e9ff">🎨</div><h3>Бренд-дизайн</h3><p>Фирменный стиль, рекламные материалы, печать и визуальные коммуникации.</p></div>
+      <div class="svc"><div class="ico" style="background:#f0e6ff">🧑‍🏫</div><h3>Обучение команды</h3><p>Занятия для преподавателей и сотрудников: ИИ-инструменты, дизайн, методика.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="design">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">03</span><h2>Дизайн</h2></div>
+      <p>Графический и бренд-дизайн с 2018 года: фирменный стиль, рекламные кампании, печать и цифровые носители.</p>
+    </div>
+    <div class="dgrid">
+      <!-- Сюда позже: изображения работ -->
+      <div class="dcard"><div class="art a1"></div><div class="txt"><h3>DUNKIN'</h3><p>Сезонные рекламные кампании, запуски напитков и открытия точек: постеры, соцсети, POS-материалы, оформление пространств.</p></div></div>
+      <div class="dcard"><div class="art a2"></div><div class="txt"><h3>FORZA Delivery</h3><p>Дизайн пунктов выдачи и коммуникационные материалы для сервиса доставки.</p></div></div>
+      <div class="dcard"><div class="art a3"></div><div class="txt"><h3>Torre Teruel</h3><p>Фирменный стиль жилого комплекса.</p></div></div>
+      <div class="dcard"><div class="art a4"></div><div class="txt"><h3>VAPA Logistics</h3><p>Ребрендинг международной логистической компании.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="num">04</span><h2>Опыт</h2></div>
+    </div>
+    <div class="timeline">
+      <div class="tl"><div class="y">2026 — сейчас</div><div><h3>АО «Эдутех» / Хекслет Колледж</h3><p>Разработка онлайн-курсов и тренажёров, внедрение ИИ в учебный процесс.</p></div></div>
+      <div class="tl"><div class="y">2018 — сейчас</div><div><h3>Графический и бренд-дизайнер</h3><p>Фриланс и работа в дизайн-студии: фирменный стиль, рекламные кампании, печать. Опыт управления командой и проектами.</p></div></div>
+      <div class="tl"><div class="y">2022 — 2023</div><div><h3>Преподаватель графического дизайна</h3><p>Санкт-Петербургская академия управления городской средой, градостроительства и печати.</p></div></div>
+      <div class="tl"><div class="y">2020 — 2022</div><div><h3>Преподаватель графического дизайна</h3><p>Красноярский колледж сферы услуг и предпринимательства: фирменный стиль, инфографика, многостраничный дизайн, допечатная подготовка, моушн. Студенты — призёры профессиональных конкурсов.</p></div></div>
+      <div class="tl"><div class="y">2019 — 2020</div><div><h3>Педагог по 3D-моделированию</h3><p>Станция юных техников: Компас, AutoCAD, 3ds Max, Sculptris.</p></div></div>
+      <div class="tl"><div class="y">2019</div><div><h3>Сибирский федеральный университет</h3><p>Дизайн (декоративно-прикладное искусство и дизайн).</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="contact" id="contact">
+    <h2>Давайте сделаем обучение, которое работает</h2>
+    <p>Открыта к удалённой работе в EdTech, проектам по онлайн-курсам, внедрению ИИ и дизайну.</p>
+    <div class="links">
+      <a href="https://t.me/tukanna">Telegram</a>
+      <a href="mailto:ann.malashnyak@gmail.com">ann.malashnyak@gmail.com</a>
+      <a class="ghost" href="https://www.linkedin.com/in/anna-malashniak/">LinkedIn</a>
+      <a class="ghost" href="https://github.com/anna-malashniak">GitHub</a>
+      <a class="ghost" href="https://www.instagram.com/tuk.ann">Instagram</a>
+    </div>
+  </div>
+</div>
+
+<footer>© 2026 Анна Малашняк</footer>
+
+</body>
+</html>
