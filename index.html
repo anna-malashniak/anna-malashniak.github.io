@@ -127,6 +127,17 @@ section{padding:72px 0}
 .links a.ghost{background:transparent;color:#fff;border:2px solid #fff4}
 footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 40px}
 
+
+/* fix: covers use normal flow so labels never overlap */
+.cover{flex-direction:column;align-items:stretch;justify-content:space-between;gap:18px}
+.cover .label{align-self:flex-start;margin-top:auto}
+.c-console pre{position:static;inset:auto}
+.c-course .stack{position:static}
+.c-ai{gap:12px}
+.c-ai .bubble{position:static;max-width:78%}
+.c-ai .b1,.c-ai .b3{align-self:flex-start}
+.c-ai .b2{align-self:flex-end}
+
 @media (max-width:860px){
   nav ul{display:none}
   .facts,.grid3,.dgrid{grid-template-columns:1fr}
