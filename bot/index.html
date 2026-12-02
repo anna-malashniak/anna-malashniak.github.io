@@ -1,251 +1,159 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Демо: чат-бот-помощник для малого бизнеса — Анна Малашняк</title>
+<title>Быстрый старт — ИИ-помощник</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16161d;--muted:#5d5d6b;--paper:#f6f3ee;--accent:#ff5b2e;--mint:#c9f0dc;--brand:#7a5c4f;--brand2:#f3e6dc}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
-a{color:inherit}
-h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.01em;line-height:1.15}
-.top{max-width:1120px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center}
-.top a{text-decoration:none;font-weight:700}
-.logo{font-family:Unbounded;font-weight:800}
-.logo span{color:var(--accent)}
-.intro{max-width:1120px;margin:0 auto;padding:20px 24px 28px}
-.intro .tag{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--mint);font-size:13px;font-weight:700;margin-bottom:16px}
-.intro h1{font-size:clamp(26px,4vw,44px);max-width:820px}
-.intro p{color:var(--muted);margin-top:12px;max-width:680px}
-.stage{max-width:1120px;margin:0 auto;padding:0 24px 40px;display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
-
-/* phone */
-.phone{background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 20px 60px rgba(22,22,29,.12);display:flex;flex-direction:column;height:640px}
-.ph-head{background:var(--brand);color:#fff;padding:16px 18px;display:flex;gap:12px;align-items:center}
-.ava{width:42px;height:42px;border-radius:50%;background:var(--brand2);color:var(--brand);display:grid;place-items:center;font-weight:800;font-family:Unbounded;font-size:15px}
-.ph-head b{display:block}
-.ph-head small{opacity:.8}
-.chat{flex:1;overflow-y:auto;padding:16px;background:#faf7f4;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:82%;padding:10px 14px;border-radius:18px;font-size:15px;white-space:pre-line;animation:pop .2s ease}
-.msg.bot{background:#fff;border-bottom-left-radius:4px;align-self:flex-start;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.msg.me{background:var(--brand);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
-.typing{align-self:flex-start;background:#fff;border-radius:18px;padding:12px 16px;display:flex;gap:4px}
-.typing i{width:7px;height:7px;border-radius:50%;background:#bbb;animation:blink 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes blink{50%{opacity:.3}}
-@keyframes pop{from{transform:translateY(6px);opacity:0}}
-.quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0;background:#fff}
-.quick button{border:1.5px solid var(--brand);background:#fff;color:var(--brand);padding:7px 12px;border-radius:99px;font:600 14px Manrope;cursor:pointer}
-.quick button:hover{background:var(--brand2)}
-form.input{display:flex;gap:8px;padding:10px 12px 14px;background:#fff}
-form.input input{flex:1;border:1.5px solid #e3ddd7;border-radius:99px;padding:11px 16px;font:15px Manrope;outline:none}
-form.input input:focus{border-color:var(--brand)}
-form.input button{width:44px;height:44px;border-radius:50%;border:none;background:var(--brand);color:#fff;font-size:18px;cursor:pointer}
-
-/* owner panel */
-.owner{background:#fff;border-radius:28px;padding:28px}
-.owner h2{font-size:20px}
-.owner > p{color:var(--muted);font-size:15px;margin:6px 0 18px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.stat{background:var(--paper);border-radius:16px;padding:14px}
-.stat b{font-family:Unbounded;font-size:24px;display:block}
-.stat span{font-size:13px;color:var(--muted)}
-.leads{display:grid;gap:10px}
-.empty{border:2px dashed #e3ddd7;border-radius:18px;padding:22px;text-align:center;color:var(--muted);font-size:15px}
-.lead{border-radius:18px;padding:16px 18px;background:var(--mint);animation:pop .3s ease}
-.lead .h{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
-.lead .h small{font-weight:500;color:var(--muted)}
-.lead dl{display:grid;grid-template-columns:110px 1fr;gap:3px 10px;font-size:14px}
-.lead dt{color:var(--muted)}
-.lead.q{background:var(--brand2)}
-.how{margin-top:22px;padding-top:18px;border-top:1px solid #eee}
-.how h3{font-size:15px;margin-bottom:10px}
-.how ol{padding-left:20px;color:var(--muted);font-size:14px}
-.how li{margin-bottom:6px}
-
-.cta{max-width:1120px;margin:0 auto 48px;padding:0 24px}
-.cta div{background:var(--ink);color:#fff;border-radius:28px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.cta h2{font-size:clamp(20px,2.6vw,30px);max-width:620px}
-.cta p{color:#b9b9c7;margin-top:8px;font-size:15px}
-.cta a{background:#fff;color:var(--ink);padding:14px 22px;border-radius:99px;font-weight:700;text-decoration:none;white-space:nowrap}
-.note{max-width:1120px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:13px}
-
-@media (max-width:900px){
-  .stage{grid-template-columns:1fr}
-  .phone{height:580px}
-}
+/* VOICE: дружелюбный помощник предпринимателя, без жаргона
+   IDEA: заполняемая карточка-бриф, как анкета у дизайнера на первой встрече
+   PICTURE: живой чат слева, карточка брифа справа заполняется на глазах
+   COLOUR and TYPE: кобальт полем, белый, коралловый акцент; Unbounded + Manrope
+   LAYOUT: синяя шапка во всю ширину, ниже две колонки, на телефоне одна */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#11131c);--card:light-dark(#fff,#1b1e2b);--ink:light-dark(#151726,#eceef7);--mute:light-dark(#5b5f75,#a3a7bd);--line:light-dark(#e1e3ee,#2c3042);--blue:#3b4cff;--blue2:light-dark(#e8ebff,#232a5c);--coral:#ff5b2e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.top{background:var(--blue);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(56px,7vw,88px)}
+.top .back{display:inline-block;margin-bottom:18px;color:#fff;opacity:.85;font-weight:600;text-decoration:none}.top .back:hover{opacity:1}
+.top h1{font-size:clamp(30px,5vw,48px);font-weight:700}
+.top p{max-width:640px;margin:12px 0 0;font-size:17px;opacity:.92}
+.wrap{max-width:1240px;margin:-44px auto 0;padding:0 max(3vw,12px) 40px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--card);border-radius:20px;box-shadow:0 10px 30px rgba(20,30,90,.12)}
+.chat{display:flex;flex-direction:column;height:min(78vh,760px)}
+.log{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:12px 16px;border-radius:16px;white-space:pre-wrap}
+.bot{background:var(--blue2);border-bottom-left-radius:4px}
+.me{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.res{max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;white-space:normal}
+.res h3{font-size:16px;margin-bottom:10px}
+.item{padding:10px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}
+.item b{display:block}.item small{color:var(--mute);font-size:14px}
+.sw{display:flex;gap:6px;margin:6px 0}.sw span{width:34px;height:34px;border-radius:8px;border:1px solid var(--line)}
+.note{margin-top:12px;padding:12px 14px;border-radius:12px;background:light-dark(#fff1ed,#3a2019);font-size:15px}
+.note b{color:var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}
+button{font:600 15px Manrope,sans-serif;cursor:pointer;border-radius:999px;min-height:44px;padding:0 16px;border:1.5px solid var(--blue);background:transparent;color:var(--ink)}
+button:hover{background:var(--blue2)}button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button.main{background:var(--blue);color:#fff}button:disabled{opacity:.5;cursor:wait}
+form{display:flex;gap:8px;padding:12px 20px 20px;border-top:1px solid var(--line)}
+input{flex:1;font:16px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.side{padding:22px;position:sticky;top:16px}
+.side h2{font-size:20px;margin-bottom:4px}.side .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.row{padding:10px 0;border-top:1px dashed var(--line)}.row span{display:block;font-size:13px;color:var(--mute)}
+.row div{min-height:24px}.row.empty div{color:var(--mute);opacity:.6}
+.row.fill div{animation:pop .5s}
+@keyframes pop{from{background:#ffe2da}to{background:transparent}}
+@media(prefers-reduced-motion:reduce){.row.fill div{animation:none}}
+.cta{margin-top:16px;padding:16px;border-radius:14px;background:var(--blue);color:#fff}
+.cta a{color:#fff;font-weight:700}.ctah{font-family:Unbounded,Manrope,sans-serif;font-size:17px;line-height:1.25;display:block}.cta p{margin:10px 0 4px}.cta ul{margin:0 0 10px;padding-left:20px}.cta .small{font-size:14px;opacity:.85}
+.foot{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 32px;color:var(--mute);font-size:13px}
+.dots::after{content:"…";animation:d 1s steps(3) infinite}@keyframes d{0%{opacity:.2}100%{opacity:1}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.chat{height:auto;min-height:70vh}}
 </style>
 </head>
 <body>
-
-<div class="top">
-  <a class="logo" href="../">Анна<span>.</span>М</a>
-  <a href="../#cases">← Вернуться к кейсам</a>
-</div>
-
-<div class="intro">
-  <span class="tag">Демо-проект</span>
-  <h1>Чат-бот-помощник для малого бизнеса</h1>
-  <p>Пример для вымышленной студии маникюра «Лён». Напишите боту как клиент: спросите цены, адрес или запишитесь. Справа видно, что в это время получает владелец бизнеса.</p>
-</div>
-
-<div class="stage">
-  <div class="phone">
-    <div class="ph-head">
-      <div class="ava">Л</div>
-      <div><b>Студия «Лён»</b><small>помощник · отвечает сразу</small></div>
-    </div>
-    <div class="chat" id="chat"></div>
-    <div class="quick" id="quick"></div>
-    <form class="input" id="form" autocomplete="off">
-      <input id="inp" placeholder="Напишите сообщение…" maxlength="200">
-      <button type="submit" aria-label="Отправить">➤</button>
-    </form>
-  </div>
-
-  <div class="owner">
-    <h2>Что видит владелец</h2>
-    <p>Заявки и вопросы, которые бот собрал, пока владелец занят или спит.</p>
-    <div class="stats">
-      <div class="stat"><b id="sMsg">0</b><span>сообщений обработано</span></div>
-      <div class="stat"><b id="sLead">0</b><span>заявок на запись</span></div>
-      <div class="stat"><b id="sQ">0</b><span>вопросов для владельца</span></div>
-    </div>
-    <div class="leads" id="leads"><div class="empty">Пока пусто. Запишитесь через бота — заявка появится здесь.</div></div>
-    <div class="how">
-      <h3>Как это работает в реальном бизнесе</h3>
-      <ol>
-        <li>Бот живёт в Telegram, WhatsApp или на сайте и отвечает клиентам круглосуточно.</li>
-        <li>Типовые вопросы — цены, адрес, график — закрывает сам.</li>
-        <li>Собирает заявку: услуга, удобное время, имя и телефон.</li>
-        <li>Передаёт владельцу готовую заявку, а сложные вопросы — человеку.</li>
-        <li>В рабочей версии подключается нейросеть, чтобы понимать вопросы в свободной форме.</li>
-      </ol>
-    </div>
-  </div>
-</div>
-
-<div class="cta">
-  <div>
-    <div>
-      <h2>Хотите такого помощника для своего бизнеса?</h2>
-      <p>Разберу, какие вопросы клиентов можно отдать боту, и помогу его запустить.</p>
-    </div>
-    <a href="https://t.me/tukanna">Написать Анне в Telegram</a>
-  </div>
-</div>
-
-<p class="note">Демо-сценарий без подключения к нейросети: бот работает по заранее заданным ответам, данные никуда не отправляются и исчезают после обновления страницы. Студия «Лён» вымышленная.</p>
-
+<header class="top">
+  <a class="back" href="../">← Анна Малашняк · портфолио</a>
+  <h1>Быстрый старт</h1>
+  <p>ИИ-помощник для малого бизнеса. Пять вопросов о твоём деле, и ты получишь идеи для продвижения, контент-план, название или концепцию логотипа. Быстро и бесплатно. А где нужен дизайнер, помощник скажет честно.</p>
+</header>
+<main class="wrap">
+  <section class="panel chat" aria-label="Чат с помощником">
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form id="f"><input id="q" autocomplete="off" placeholder="Напиши ответ…" aria-label="Твой ответ"><button class="main" id="send">Отправить</button></form>
+  </section>
+  <aside class="panel side">
+    <h2>Бриф твоего бизнеса</h2>
+    <p class="sub">Заполняется по ходу разговора. С этим брифом можно сразу прийти к дизайнеру.</p>
+    <div id="brief"></div>
+    <div class="cta"><b class="ctah">Хочешь такого помощника для своего бизнеса или школы?</b>
+      <p>Анна Малашняк внедряет ИИ в бизнес и обучение:</p>
+      <ul><li>ИИ-помощники под задачи компании</li><li>обучение команды и преподавателей работе с ИИ</li><li>онлайн-курсы с ИИ-инструментами</li></ul>
+      <p class="small">А когда нужен результат уровня профессионала, сделает айдентику и дизайн: у неё 8+ лет в бренд-дизайне.</p>
+      <a href="https://t.me/tukanna">Написать в Telegram: @tukanna</a></div>
+  </aside>
+</main>
+<p class="foot">Демо-проект Анны Малашняк: внедрение ИИ в бизнес и обучение. На этой странице помощник показывает ответы на примере вымышленной кофейни. В рабочей версии ответы генерирует ИИ под конкретный бизнес.</p>
 <script>
-const chat = document.getElementById('chat');
-const quick = document.getElementById('quick');
-const form = document.getElementById('form');
-const inp = document.getElementById('inp');
-const leadsBox = document.getElementById('leads');
-let stats = {msg:0, lead:0, q:0};
-let state = 'idle';
-let booking = {};
-
-const SERVICES = {
-  'Маникюр': 'Маникюр с покрытием — 1 800 ₽, 1,5 часа',
-  'Педикюр': 'Педикюр с покрытием — 2 400 ₽, 2 часа',
-  'Дизайн ногтей': 'Дизайн — от 300 ₽ за 2 ногтя',
-  'Снятие покрытия': 'Снятие покрытия — 400 ₽'
+{
+const Q=[
+ {k:'biz',l:'Чем занимаетесь',q:'Привет! Я помогу тебе с продвижением бизнеса. Сначала пять коротких вопросов.\n\n1. Чем занимается твой бизнес? Что ты продаёшь или какую услугу оказываешь?'},
+ {k:'who',l:'Целевая аудитория',q:'2. Кто твоя целевая аудитория? Кто у тебя покупает, сколько им примерно лет и почему они выбирают тебя?'},
+ {k:'where',l:'Где работаете',q:'3. Где ты работаешь: город, онлайн, какие соцсети уже ведёшь?'},
+ {k:'diff',l:'Чем отличаетесь',q:'4. Чем ты отличаешься от конкурентов? Даже мелочь подойдёт.'},
+ {k:'tone',l:'Стиль общения',q:'5. Как ты хочешь общаться с клиентами в соцсетях и рекламе? Выбери вариант или напиши свой.',chips:['Дружелюбно','Экспертно','С юмором','Премиально','Подбери сам']}
+];
+const DEMO={biz:'Небольшая кофейня с выпечкой у набережной',who:'Местные жители и туристы 25–40 лет, любят спокойные места',where:'Одна точка в курортном городе, Instagram на 300 подписчиков',diff:'Своя обжарка зерна и выпечка по семейным рецептам',tone:'Дружелюбно'};
+const TASKS=[
+ {id:'ideas',t:'Как привлечь клиентов'},
+ {id:'stand',t:'Как выделиться среди конкурентов'},
+ {id:'plan',t:'Контент-план на 2 недели'},
+ {id:'name',t:'Название и слоган'},
+ {id:'logo',t:'Концепция логотипа'},
+ {id:'invest',t:'Как рассказать о бизнесе инвестору'}
+];
+const brief={};let step=0,busy=false,sample=null,demo=false,history=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#cccccc';
+function add(html,who='bot',cls=''){const d=document.createElement('div');d.className='msg '+who+' '+cls;d.innerHTML=html;$('log').appendChild(d);d.scrollIntoView({block:'end',behavior:'smooth'});return d}
+function chips(list){$('chips').innerHTML='';list.forEach(([t,fn,main])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(main)b.className='main';b.onclick=fn;$('chips').appendChild(b)})}
+function drawBrief(newKey){$('brief').innerHTML=Q.map(x=>`<div class="row ${brief[x.k]?'':'empty'} ${x.k===newKey?'fill':''}"><span>${x.l}</span><div>${esc(brief[x.k]||'пока пусто')}</div></div>`).join('')}
+function ask(){const x=Q[step];add(esc(x.q));chips(x.chips?x.chips.map(c=>[c,()=>answer(c)]):(step===0?[['Показать на примере кофейни',runDemo]]:[]))}
+function answer(t){t=t.trim();if(!t||busy)return;add(esc(t),'me');
+ if(step<Q.length){brief[Q[step].k]=t;drawBrief(Q[step].k);step++;step<Q.length?ask():menu()}else free(t)}
+function menu(){add('Готово, бриф собран. Что сделаем первым? Выбери задачу или задай свой вопрос в поле ниже.');chips(TASKS.map(x=>[x.t,()=>task(x)]))}
+function runDemo(){demo=true;add('Покажу на примере небольшой кофейни. Ответы на вопросы я подставлю за тебя.');Q.forEach(x=>{brief[x.k]=DEMO[x.k]});step=Q.length;drawBrief();menu()}
+const ctx=()=>Q.map(x=>`${x.l}: ${brief[x.k]}`).join('\n');
+const RULES='Ты помощник для владельцев малого бизнеса без бюджета на маркетинг. Пиши по-русски, обращайся к собеседнику на «ты», дружелюбно, просто, конкретно, без жаргона и воды. Учитывай бриф. Не обещай результатов в цифрах. В поле designer честно и коротко (1–2 предложения) скажи, в каком месте этой задачи нужен живой дизайнер или маркетолог и почему.';
+const SPEC={
+ ideas:'Дай 5 недорогих способов привлечь новых клиентов. JSON: {"items":[{"title":"","how":"как сделать в 1–2 предложениях","cost":"примерная цена: бесплатно / до 50$ / до 200$"}],"designer":""}',
+ stand:'Дай 5 конкретных советов, как этому бизнесу выделиться среди конкурентов: в продукте, сервисе, оформлении, общении. Опирайся на то, чем бизнес уже отличается. JSON: {"items":[{"title":"","how":"что сделать в 1–2 предложениях"}],"designer":""}',
+ invest:'Помоги подготовить короткий рассказ о бизнесе для инвестора или партнёра: 6 блоков презентации по порядку. Если данных из брифа мало, напиши, какие цифры нужно собрать. JSON: {"items":[{"title":"название блока","how":"что в нём сказать для этого бизнеса"}],"designer":""}',
+ plan:'Составь контент-план соцсетей на 2 недели: 8 публикаций. JSON: {"items":[{"day":"День 1","format":"пост / сторис / рилс","topic":"","hook":"первая фраза публикации"}],"designer":""}',
+ name:'Предложи 5 вариантов названия (если название уже есть, то варианты слогана к нему) и 3 слогана. JSON: {"names":[{"name":"","why":""}],"slogans":[""],"designer":""}',
+ logo:'Предложи 3 концепции логотипа словами. JSON: {"concepts":[{"name":"","idea":"что изображено и почему","colors":["#rrggbb","#rrggbb","#rrggbb"],"fonts":"какой характер шрифта"}],"designer":""}'
 };
-const MAIN = ['💅 Цены', '📅 Записаться', '📍 Адрес и часы', '❓ Другой вопрос'];
-
-function setStat(){ sMsg.textContent = stats.msg; sLead.textContent = stats.lead; sQ.textContent = stats.q; }
-function scroll(){ chat.scrollTop = chat.scrollHeight; }
-function add(text, who){
-  const d = document.createElement('div');
-  d.className = 'msg ' + who; d.textContent = text;
-  chat.appendChild(d); scroll();
+function render(id,d){let h='';const T=TASKS.find(x=>x.id===id).t;
+ if(['ideas','stand','invest'].includes(id))h=(d.items||[]).map(i=>`<div class="item"><b>${esc(i.title)}</b>${esc(i.how)}${i.cost?`<br><small>${esc(i.cost)}</small>`:''}</div>`).join('');
+ if(id==='plan')h=(d.items||[]).map(i=>`<div class="item"><b>${esc(i.day)} · ${esc(i.format)}</b>${esc(i.topic)}<br><small>Начало: «${esc(i.hook)}»</small></div>`).join('');
+ if(id==='name')h=(d.names||[]).map(i=>`<div class="item"><b>${esc(i.name)}</b><small>${esc(i.why)}</small></div>`).join('')+`<div class="item"><b>Слоганы</b>${(d.slogans||[]).map(esc).join('<br>')}</div>`;
+ if(id==='logo')h=(d.concepts||[]).map(i=>`<div class="item"><b>${esc(i.name)}</b>${esc(i.idea)}<div class="sw">${(i.colors||[]).map(c=>`<span style="background:${hex(c)}" title="${esc(c)}"></span>`).join('')}</div><small>Шрифт: ${esc(i.fonts)}</small></div>`).join('');
+ add(`<h3>${esc(T)}</h3>${h}<div class="note"><b>Где нужен специалист.</b> ${esc(d.designer)}</div>`,'bot','res');
+ chips([...TASKS.map(x=>[x.t,()=>task(x)])]);
 }
-function buttons(list){
-  quick.innerHTML = '';
-  list.forEach(t => { const b = document.createElement('button'); b.type='button'; b.textContent = t; b.onclick = () => user(t); quick.appendChild(b); });
+async function getSample(){if(sample!==null)return sample;try{sample=await claude.use('sample')}catch(e){sample=false}return sample}
+async function task(x){if(busy)return;add(esc(x.t),'me');
+ if(demo&&CANNED[x.id]){render(x.id,CANNED[x.id]);return}
+ busy=true;const w=add('<span class="dots">Думаю</span>');chips([]);
+ const s=await getSample();
+ if(!s){w.remove();busy=false;add('Здесь ИИ сейчас недоступен. Нажми «Показать на примере кофейни», чтобы посмотреть, как работает помощник.');chips([['Показать на примере кофейни',runDemo]]);return}
+ try{const d=await s.json(`${RULES}\n\nБриф:\n${ctx()}\n\nЗадача: ${SPEC[x.id]}\nОтветь только JSON.`,{modelTier:'default'});w.remove();render(x.id,d||{})}
+ catch(e){w.remove();add(e&&e.code==='rate_limited'?'Слишком много запросов подряд. Подожди минуту и попробуй снова.':'Не получилось ответить. Попробуй ещё раз.');chips(TASKS.map(t=>[t.t,()=>task(t)]))}
+ busy=false}
+async function free(t){busy=true;const w=add('<span class="dots">Думаю</span>');const s=await getSample();
+ if(!s){w.remove();busy=false;add('Свободные вопросы работают, когда ИИ подключён. В демо можно выбрать одну из задач.');return}
+ history.push({role:'user',content:t});
+ try{const r=await s([{role:'user',content:`${RULES} Отвечай коротко, до 120 слов, обычным текстом без разметки. Если вопрос не про бизнес из брифа, мягко верни разговор к нему.\n\nБриф:\n${ctx()}`},{role:'assistant',content:'Понял, жду вопрос.'},...history.slice(-8)],{cache:false,onText:({text})=>{w.textContent=text}});
+  w.textContent=r.text;history.push({role:'assistant',content:r.text})}
+ catch(e){w.textContent='Не получилось ответить. Попробуй ещё раз.';history.pop()}
+ busy=false}
+const CANNED={
+ ideas:{items:[{title:'Карта постоянного гостя',how:'Бумажная карточка: седьмой кофе в подарок. Печать на плотной бумаге в ближайшей типографии.',cost:'до 50$'},{title:'«Утро с обжарщиком»',how:'Раз в месяц открытая обжарка и дегустация для 10 гостей по записи в Instagram.',cost:'бесплатно'},{title:'Отметки на картах',how:'Заполнить профиль в Google Картах: фото витрины, меню, часы работы. Просить гостей оставить отзыв.',cost:'бесплатно'},{title:'Партнёрство с отелями рядом',how:'Скидка 10% по карточке отеля. Предложить 3–4 небольшим гостиницам на набережной.',cost:'бесплатно'},{title:'Выпечка дня в сторис',how:'Каждое утро короткое видео: что сегодня из печи. Быстро и вызывает аппетит.',cost:'бесплатно'}],designer:'Карточку гостя и вывеску лучше заказать у дизайнера: они живут годами и формируют образ кофейни. Сторис можно снимать самим.'},
+ stand:{items:[{title:'Покажи обжарку',how:'Поставь ростер так, чтобы его было видно с улицы, и обжаривай по утрам. Запах и процесс работают как вывеска.'},{title:'Выпечка с историей',how:'Рядом с каждой выпечкой небольшая табличка: чей это рецепт и откуда. Гости фотографируют такое и делятся.'},{title:'Кофе с собой «на набережную»',how:'Удобный стакан с крышкой и короткая карта прогулки по набережной на стакане.'},{title:'Свой фирменный напиток',how:'Один напиток, которого нет у соседей, например кофе на твоей обжарке с местной специей.'},{title:'Узнают в лицо',how:'Бариста запоминают постоянных гостей и их заказ. Небольшой бизнес выигрывает именно этим.'}],designer:'Таблички, стаканы и карту прогулки лучше сделать в едином стиле с логотипом. Это работа дизайнера, и окупается она быстро.'},
+ invest:{items:[{title:'1. Что мы делаем',how:'Кофейня со своей обжаркой и семейной выпечкой у набережной курортного города.'},{title:'2. Для кого',how:'Местные 25–40 лет и туристы. Нужно добавить: сколько гостей в день и средний чек.'},{title:'3. Чем мы лучше',how:'Своя обжарка и рецепты, которых нет у конкурентов. Подтверди отзывами и повторными визитами.'},{title:'4. Цифры',how:'Выручка по месяцам за год, расходы, сезонность. Без этого блока инвестор разговаривать не будет.'},{title:'5. На что нужны деньги',how:'Например, вторая точка или продажа зерна в отели. Сколько нужно и когда окупится.'},{title:'6. Кто мы',how:'Кто владелец, какой опыт, кто в команде.'}],designer:'Финансовую модель лучше проверить с бухгалтером или финансистом, а презентацию для инвестора оформить с дизайнером: от неё зависит первое впечатление.'},
+ plan:{items:[{day:'День 1',format:'пост',topic:'Знакомство: кто мы и откуда наши рецепты',hook:'Эту булочку пекла ещё моя бабушка.'},{day:'День 2',format:'сторис',topic:'Выпечка дня',hook:'Только что из печи, осталось 12 штук.'},{day:'День 4',format:'рилс',topic:'Как мы обжариваем зерно',hook:'60 секунд от зелёного зерна до вашей чашки.'},{day:'День 5',format:'пост',topic:'Гость недели',hook:'Каждое утро Марина начинает с нашего флэт уайта.'},{day:'День 7',format:'сторис',topic:'Опрос: какую выпечку добавить',hook:'Выбираете вы, печём мы.'},{day:'День 9',format:'рилс',topic:'Вид из окна утром',hook:'Вот почему у нас стоит прийти к открытию.'},{day:'День 11',format:'пост',topic:'Как устроена карта постоянного гостя',hook:'Седьмой кофе за наш счёт.'},{day:'День 13',format:'сторис',topic:'Анонс «Утра с обжарщиком»',hook:'Осталось 4 места на субботу.'}],designer:'Единый стиль публикаций (шрифты, цвета, шаблоны сторис) лучше один раз заказать у дизайнера, тогда даже телефонные фото будут выглядеть цельно.'},
+ name:{names:[{name:'Своя обжарка',why:'Сразу говорит о главном отличии.'},{name:'Бабушкин противень',why:'Тёплое, запоминается, про выпечку по семейным рецептам.'},{name:'Утро у воды',why:'Про место и настроение, подходит туристам.'},{name:'Зерно и тесто',why:'Две сильные стороны в одном названии.'},{name:'Причал',why:'Короткое, морское, легко найти на карте.'}],slogans:['Кофе, который мы обжарили сами','Утро начинается у воды','Пахнет как дома'],designer:'Перед выбором названия проверь, не занято ли оно у соседей и в соцсетях. Проверку на регистрацию товарного знака делает юрист.'},
+ logo:{concepts:[{name:'Зерно-солнце',idea:'Кофейное зерно, из-за которого встаёт солнце над линией воды. Утро, море и своя обжарка в одном знаке.',colors:['#3b2a20','#f2a541','#2f6f8f'],fonts:'Мягкий округлый гротеск'},{name:'Семейная печать',idea:'Круглый штамп как на домашней выпечке: название по кругу, в центре скалка и зерно.',colors:['#7a3e2b','#f4e3c9','#2b2b2b'],fonts:'Рукописный для названия, простой гротеск для подписи'},{name:'Волна-чашка',idea:'Линия волны, которая переходит в контур чашки. Лаконичный знак для вывески и стаканов.',colors:['#1f4e79','#ffffff','#e86f4c'],fonts:'Строгий гротеск'}],designer:'Это только направление. Логотип нужно нарисовать вручную, проверить в маленьком размере, на стакане и на вывеске. Здесь нужен дизайнер.'}
+};
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value;$('q').value='';answer(v)});
+drawBrief();ask();
 }
-function bot(text, btns, delay){
-  const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
-  chat.appendChild(t); scroll(); quick.innerHTML = '';
-  setTimeout(() => { t.remove(); add(text, 'bot'); buttons(btns || []); }, delay || 650);
-}
-function now(){ const d = new Date(); return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0'); }
-function card(cls, title, rows){
-  const e = leadsBox.querySelector('.empty'); if (e) e.remove();
-  const c = document.createElement('div'); c.className = 'lead ' + cls;
-  const h = document.createElement('div'); h.className = 'h';
-  h.innerHTML = '<span></span><small></small>';
-  h.firstChild.textContent = title; h.lastChild.textContent = 'сейчас, ' + now();
-  const dl = document.createElement('dl');
-  rows.forEach(([k,v]) => { const dt=document.createElement('dt'); dt.textContent=k; const dd=document.createElement('dd'); dd.textContent=v; dl.append(dt,dd); });
-  c.append(h, dl); leadsBox.prepend(c);
-}
-
-function user(text){
-  text = text.trim(); if (!text) return;
-  add(text, 'me'); stats.msg++; setStat();
-  route(text);
-}
-
-function has(t, words){ t = t.toLowerCase(); return words.some(w => t.includes(w)); }
-
-function route(t){
-  if (state === 'service'){
-    const s = Object.keys(SERVICES).find(k => t.toLowerCase().includes(k.toLowerCase().slice(0,5)));
-    if (!s) return bot('Выберите, пожалуйста, услугу кнопкой ниже 🙂', Object.keys(SERVICES));
-    booking.service = s; state = 'day';
-    return bot('Отлично, ' + s.toLowerCase() + '. Когда Вам удобно?', ['Сегодня', 'Завтра', 'На выходных', 'Другой день']);
-  }
-  if (state === 'day'){
-    booking.day = t; state = 'time';
-    return bot('В какое время лучше?', ['Утро (10–13)', 'День (13–17)', 'Вечер (17–21)']);
-  }
-  if (state === 'time'){
-    booking.time = t; state = 'name';
-    return bot('Как к Вам обращаться? Напишите имя.');
-  }
-  if (state === 'name'){
-    booking.name = t.slice(0,40); state = 'phone';
-    return bot(booking.name + ', оставьте, пожалуйста, номер телефона — администратор подтвердит точное время.');
-  }
-  if (state === 'phone'){
-    const digits = t.replace(/\D/g,'');
-    if (digits.length < 10) return bot('Кажется, в номере не хватает цифр. Напишите, пожалуйста, номер полностью, например +7 900 123-45-67.');
-    booking.phone = t; state = 'idle'; stats.lead++; setStat();
-    card('', '📅 Новая заявка на запись', [['Услуга', booking.service], ['Когда', booking.day + ', ' + booking.time], ['Имя', booking.name], ['Телефон', booking.phone]]);
-    const b = booking; booking = {};
-    return bot('Готово! Заявка принята ✨\n\n' + b.service + '\n' + b.day + ', ' + b.time + '\n\nАдминистратор свяжется с Вами в течение 15 минут в рабочее время. Чем ещё помочь?', MAIN, 900);
-  }
-  if (state === 'question'){
-    state = 'idle'; stats.q++; setStat();
-    card('q', '❓ Вопрос для владельца', [['Вопрос', t.slice(0,200)]]);
-    return bot('Спасибо! Передал вопрос мастеру — ответим здесь же в рабочее время. Пока могу показать цены или записать Вас.', MAIN);
-  }
-
-  if (has(t, ['запис', 'записать', 'окошк', 'свобод'])) { state = 'service'; return bot('С радостью запишу! На какую услугу?', Object.keys(SERVICES)); }
-  if (has(t, ['цен', 'стоит', 'стоимост', 'прайс', 'сколько'])) {
-    return bot('Наши цены:\n\n' + Object.values(SERVICES).join('\n') + '\n\nМатериалы и стерилизация инструментов — включены.', ['📅 Записаться', '📍 Адрес и часы', '❓ Другой вопрос']);
-  }
-  if (has(t, ['адрес', 'где', 'час', 'график', 'работаете', 'открыт', 'добрат'])) {
-    return bot('Мы на ул. Садовой, 12, 2 этаж (вход со двора).\nРаботаем каждый день с 10:00 до 21:00.\nРядом бесплатная парковка 🚗', ['📅 Записаться', '💅 Цены']);
-  }
-  if (has(t, ['вопрос', 'другое', 'другой'])) { state = 'question'; return bot('Напишите Ваш вопрос — я передам его мастеру.'); }
-  if (has(t, ['привет', 'здравств', 'добрый', 'хай'])) return bot('Здравствуйте! Чем могу помочь?', MAIN);
-  if (has(t, ['спасиб'])) return bot('Пожалуйста! Будем рады видеть Вас 🌿', MAIN);
-
-  state = 'question';
-  return route(t);
-}
-
-form.onsubmit = e => { e.preventDefault(); const v = inp.value; inp.value = ''; user(v); };
-
-bot('Здравствуйте! Я помощник студии маникюра «Лён» 🌿\nПодскажу цены, адрес и запишу Вас к мастеру. Что Вас интересует?', MAIN, 400);
 </script>
 </body>
 </html>
