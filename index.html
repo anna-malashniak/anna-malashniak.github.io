@@ -83,6 +83,13 @@ section{padding:72px 0}
 .c-ai .b2{top:110px;right:32px;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
 .c-ai .b3{top:200px;left:32px;border-bottom-left-radius:4px}
 
+
+.c-biz{background:var(--mint)}
+.c-biz .flow{display:grid;gap:12px}
+.c-biz .step{background:#fff;border-radius:16px;padding:14px 16px;font-size:14px;font-weight:600;display:flex;gap:12px;align-items:flex-start}
+.c-biz .step.bot{background:var(--ink);color:#fff;margin-left:24px}
+.c-biz .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px}
+
 /* services */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .svc{background:var(--card);border-radius:var(--radius);padding:30px}
@@ -244,18 +251,41 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 40px}
         <div class="bubble b1">Как ИИ может помочь моей онлайн-школе?</div>
         <div class="bubble b2">Проверка заданий, ответы студентам 24/7 и черновики уроков</div>
         <div class="bubble b3">А с чего начать?</div>
-        <span class="label">ИИ в обучении и бизнесе</span>
+        <span class="label">ИИ в обучении</span>
       </div>
       <div class="body">
-        <h3>Внедрение ИИ в обучение и бизнес</h3>
-        <p>Помогаю понять, где нейросети реально экономят время, и встроить их в работу без хаоса.</p>
+        <h3>ИИ в обучении</h3>
+        <p>Помогаю школам и колледжам встроить нейросети в учебный процесс так, чтобы они экономили время преподавателей, а не добавляли хаоса.</p>
         <ul>
           <li>Автоматическая проверка заданий с помощью нейросетей</li>
           <li>Промпты и сценарии для преподавателей и методистов</li>
-          <li>Чат-боты-помощники для онлайн-школ и малого бизнеса</li>
-          <li>Обучение команды работе с ИИ-инструментами</li>
+          <li>ИИ-помощник, который отвечает студентам на типовые вопросы</li>
+          <li>Обучение преподавателей работе с ИИ-инструментами</li>
         </ul>
-        <div class="chips"><span class="chip">Промпты</span><span class="chip">Чат-боты</span><span class="chip">Автоматизация</span></div>
+        <div class="chips"><span class="chip">Промпты</span><span class="chip">ИИ-проверка</span><span class="chip">Обучение команды</span></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="cover c-biz">
+        <div class="flow">
+          <div class="step"><span class="n">1</span>Клиент пишет вечером: «Сколько стоит и когда можно?»</div>
+          <div class="step bot"><span class="n">2</span>Бот сразу отвечает, уточняет детали и собирает заявку</div>
+          <div class="step"><span class="n">3</span>Утром владелец получает готовую заявку</div>
+        </div>
+        <span class="label">ИИ для бизнеса</span>
+      </div>
+      <div class="body">
+        <h3>Внедрение ИИ в малый бизнес</h3>
+        <p>Помогаю небольшим компаниям и экспертам отдать рутину нейросетям: меньше ручной работы, быстрее ответы клиентам.</p>
+        <ul>
+          <li>Разбор процессов: где ИИ реально сэкономит время и деньги</li>
+          <li>Чат-бот-помощник: отвечает клиентам 24/7, собирает заявки и передаёт их владельцу</li>
+          <li>Тексты, описания товаров и визуалы для соцсетей с ИИ — под контролем дизайнера</li>
+          <li>Простые инструкции и обучение сотрудников</li>
+        </ul>
+        <div class="chips"><span class="chip">Чат-боты</span><span class="chip">Автоматизация</span><span class="chip">Контент с ИИ</span></div>
+        <div class="result">Демо-проект: чат-бот-помощник для малого бизнеса</div>
       </div>
     </article>
   </div>
