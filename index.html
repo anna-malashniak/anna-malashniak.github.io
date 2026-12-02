@@ -100,6 +100,8 @@ section{padding:72px 0}
 .svc h3{font-size:19px;margin-bottom:10px}
 .svc p{color:var(--muted);font-size:16px}
 
+.grid2{grid-template-columns:repeat(2,1fr)}
+
 /* design */
 .dgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .dcard{border-radius:var(--radius);overflow:hidden;background:var(--card)}
@@ -131,6 +133,7 @@ section{padding:72px 0}
 /* contact */
 .contact{background:var(--ink);color:#fff;border-radius:36px;padding:64px 56px;margin:40px 0 72px}
 .contact h2{font-size:clamp(30px,4.4vw,54px);max-width:760px}
+.contact .links{margin-top:28px}
 .contact p{color:#b9b9c7;margin-top:18px;max-width:560px}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .links a{padding:14px 22px;border-radius:99px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
@@ -167,9 +170,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 40px}
     <a class="logo" href="#">Анна<span>.</span>М</a>
     <ul>
       <li><a href="#cases">Кейсы</a></li>
-      <li><a href="#services">Чем помогу</a></li>
+      <li><a href="#services">Услуги</a></li>
       <li><a href="#design">Дизайн</a></li>
-      <li><a href="#teaching">Преподавание</a></li>
       <li><a href="#contact">Контакты</a></li>
     </ul>
   </div>
@@ -179,15 +181,15 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 40px}
   <div class="wrap">
     <div class="tag">Открыта к удалённой работе и проектам</div>
     <h1>Делаю онлайн-обучение <em>понятным</em>, а ИИ — <i>полезным</i></h1>
-    <p>Анна Малашняк. Разрабатываю онлайн-курсы и тренажёры, внедряю ИИ в обучение и бизнес. Смотрю на это глазами бренд-дизайнера и преподавателя дизайна.</p>
+    <p>Анна Малашняк — разработчик онлайн-курсов и бренд-дизайнер. Внедряю ИИ в обучение и бизнес.</p>
     <div class="btns">
       <a class="btn primary" href="#cases">Смотреть кейсы</a>
       <a class="btn" href="https://t.me/tukanna">Написать в Telegram</a>
     </div>
     <div class="facts">
-      <div class="fact"><b>100+</b><span>студентов готовятся к демоэкзамену на моём тренажёре</span></div>
-      <div class="fact"><b>8+ лет</b><span>в графическом и бренд-дизайне</span></div>
-      <div class="fact"><b>5 лет</b><span>преподавания дизайна в колледжах и доп. образовании</span></div>
+      <div class="fact"><b>100+</b><span>студентов учатся на моём тренажёре</span></div>
+      <div class="fact"><b>8+ лет</b><span>в бренд-дизайне</span></div>
+      <div class="fact"><b>5 лет</b><span>преподавала дизайн</span></div>
     </div>
   </div>
 </header>
@@ -195,12 +197,10 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 40px}
 <section id="cases">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="num">01</span><h2>Кейсы: онлайн-обучение и ИИ</h2></div>
-      <p>Реальные проекты в Хекслет Колледже (АО «Эдутех»): от методики до готового курса в Moodle.</p>
+      <div><span class="num">01</span><h2>Кейсы</h2></div>
     </div>
 
     <article class="case">
-      <!-- Сюда позже: скриншот тренажёра -->
       <div class="cover c-console">
 <pre><span class="dim">$ проверка: Модуль 1</span>
 <span class="ok">✓</span> имя хоста задано верно
@@ -209,85 +209,53 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 40px}
 <span class="dim">  подсказка доступна после 3 попыток</span>
 <span class="ok">✓</span> пользователь создан
 <span class="dim">итог: 3 / 4 требования</span></pre>
-        <span class="label">Тренажёр демоэкзамена</span>
+        <span class="label">Хекслет Колледж</span>
       </div>
       <div class="body">
-        <h3>Тренажёр подготовки к демоэкзамену с ИИ-проверкой</h3>
-        <p>Онлайн-тренажёр для студентов направления «Сетевое и системное администрирование». Цель — чтобы даже студент без подготовки смог разобраться и сдать экзамен.</p>
+        <h3>Тренажёр к демоэкзамену с ИИ-проверкой</h3>
+        <p>Студент без подготовки шаг за шагом разбирается и сдаёт экзамен по сетевому администрированию.</p>
         <ul>
-          <li>Практика по шагам: задание экзамена → пример → своё решение в поле, похожем на командную строку</li>
-          <li>Автоматическая проверка с ответом в стиле консоли: что выполнено, а что нет</li>
-          <li>Нейросеть сверяет отчёт студента с состоянием учебного стенда</li>
-          <li>Тренировка отчёта и пробный экзамен по критериям оценки</li>
+          <li>Практика по шагам с автопроверкой</li>
+          <li>Нейросеть сверяет отчёт студента с учебным стендом</li>
+          <li>Пробный экзамен по критериям оценки</li>
         </ul>
-        <div class="chips"><span class="chip">Moodle</span><span class="chip">SCORM</span><span class="chip">ИИ-проверка</span><span class="chip">Методика</span></div>
-        <div class="result">Тренажёр запущен — на нём занимаются 100+ студентов</div>
+        <div class="result">100+ студентов уже занимаются</div>
       </div>
     </article>
 
     <article class="case">
-      <!-- Сюда позже: скриншот курса в Moodle -->
       <div class="cover c-course">
         <div class="stack">
-          <div class="row"><span class="dot" style="background:#ff5b2e"></span>Раздел 1. Теория и справочник</div>
+          <div class="row"><span class="dot" style="background:#ff5b2e"></span>Теория и справочник</div>
           <div class="row"><span class="dot" style="background:#3b4cff"></span>Практическое занятие</div>
           <div class="row"><span class="dot" style="background:#c6ff3d"></span>Контрольная точка</div>
           <div class="row"><span class="dot" style="background:#16161d"></span>Инструкция для преподавателя</div>
         </div>
-        <span class="label">Курсы в Moodle</span>
+        <span class="label">Хекслет Колледж</span>
       </div>
       <div class="body">
-        <h3>Разработка онлайн-курсов в Moodle</h3>
-        <p>Курсы под рабочие программы колледжа — от структуры и материалов до вычитки с преподавателями-экспертами и запуска.</p>
+        <h3>Онлайн-курсы в Moodle</h3>
+        <p>Курсы для колледжа: от структуры до запуска.</p>
         <ul>
-          <li>Курсы для специальности «Спорт»: врачебный контроль и ЛФК, антидопинговое обеспечение и другие</li>
-          <li>Курс теории к демоэкзамену для программистов: PostgreSQL, Django — понятным языком, по шагам</li>
-          <li>Единая структура, карточки курсов, инструкции для преподавателей</li>
-          <li>Подходит и для занятий с преподавателем, и для самостоятельного изучения</li>
+          <li>Спорт: врачебный контроль, антидопинг</li>
+          <li>Теория к демоэкзамену для программистов</li>
+          <li>Проверка с экспертами и инструкции для преподавателей</li>
         </ul>
-        <div class="chips"><span class="chip">Moodle</span><span class="chip">Git</span><span class="chip">Работа с экспертами</span><span class="chip">UX обучения</span></div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="cover c-ai">
-        <div class="bubble b1">Как ИИ может помочь моей онлайн-школе?</div>
-        <div class="bubble b2">Проверка заданий, ответы студентам 24/7 и черновики уроков</div>
-        <div class="bubble b3">А с чего начать?</div>
-        <span class="label">ИИ в обучении</span>
-      </div>
-      <div class="body">
-        <h3>ИИ в обучении</h3>
-        <p>Помогаю школам и колледжам встроить нейросети в учебный процесс так, чтобы они экономили время преподавателей, а не добавляли хаоса.</p>
-        <ul>
-          <li>Автоматическая проверка заданий с помощью нейросетей</li>
-          <li>Промпты и сценарии для преподавателей и методистов</li>
-          <li>ИИ-помощник, который отвечает студентам на типовые вопросы</li>
-          <li>Обучение преподавателей работе с ИИ-инструментами</li>
-        </ul>
-        <div class="chips"><span class="chip">Промпты</span><span class="chip">ИИ-проверка</span><span class="chip">Обучение команды</span></div>
       </div>
     </article>
 
     <article class="case">
       <div class="cover c-biz">
         <div class="flow">
-          <div class="step"><span class="n">1</span>Пять простых вопросов о бизнесе</div>
+          <div class="step"><span class="n">1</span>Пять вопросов о бизнесе</div>
           <div class="step bot"><span class="n">2</span>Бриф заполняется на глазах</div>
-          <div class="step"><span class="n">3</span>Идеи продвижения, контент-план, название и логотип</div>
+          <div class="step"><span class="n">3</span>Идеи, контент-план, название, логотип</div>
         </div>
-        <span class="label">ИИ для бизнеса</span>
+        <span class="label">Демо-проект</span>
       </div>
       <div class="body">
-        <h3>Внедрение ИИ в малый бизнес</h3>
-        <p>Помогаю небольшим компаниям и экспертам отдать рутину нейросетям. Пример — ИИ-помощник «Быстрый старт» для владельцев малого бизнеса.</p>
-        <ul>
-          <li>Задаёт пять вопросов и собирает бриф бизнеса</li>
-          <li>Предлагает идеи продвижения, контент-план, название и концепцию логотипа</li>
-          <li>Честно подсказывает, где нужен живой дизайнер, и приводит клиента к специалисту</li>
-          <li>Под заказ: ИИ-помощники под задачи компании и обучение сотрудников</li>
-        </ul>
-        <div class="chips"><span class="chip">ИИ-помощник</span><span class="chip">Маркетинг</span><span class="chip">Воронка</span></div>
+        <h3>ИИ-помощник для малого бизнеса</h3>
+        <p>Пять вопросов — и владелец получает идеи продвижения, контент-план, название и логотип. Где нужен дизайнер, бот говорит честно.</p>
         <a class="result demo-link" href="bot/">Попробовать «Быстрый старт» →</a>
       </div>
     </article>
@@ -297,15 +265,13 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 40px}
 <section id="services">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="num">02</span><h2>Чем могу помочь</h2></div>
+      <div><span class="num">02</span><h2>Чем помогу</h2></div>
     </div>
-    <div class="grid3">
-      <div class="svc"><div class="ico" style="background:var(--blue-soft)">📚</div><h3>Онлайн-курс под ключ</h3><p>Структура, учебные материалы, задания и сборка курса в Moodle или другой платформе.</p></div>
-      <div class="svc"><div class="ico" style="background:var(--coral-soft)">🤖</div><h3>ИИ для школы или бизнеса</h3><p>Найду задачи, которые можно отдать нейросети, и настрою процесс вместе с командой.</p></div>
-      <div class="svc"><div class="ico" style="background:var(--acid)">🎯</div><h3>Тренажёры и проверка</h3><p>Интерактивная практика с автопроверкой и понятной обратной связью для студентов.</p></div>
-      <div class="svc"><div class="ico" style="background:var(--coral-soft)">✏️</div><h3>Дизайн учебных материалов</h3><p>Презентации, визуальный стиль курса, понятная подача сложных тем.</p></div>
-      <div class="svc"><div class="ico" style="background:var(--blue-soft)">🎨</div><h3>Бренд-дизайн</h3><p>Фирменный стиль, рекламные материалы, печать и визуальные коммуникации.</p></div>
-      <div class="svc"><div class="ico" style="background:var(--acid)">🧑‍🏫</div><h3>Обучение команды</h3><p>Занятия для преподавателей и сотрудников: ИИ-инструменты, дизайн, методика.</p></div>
+    <div class="grid3 grid2">
+      <div class="svc"><div class="ico" style="background:var(--blue-soft)">📚</div><h3>Онлайн-курс под ключ</h3><p>Структура, материалы, сборка в Moodle.</p></div>
+      <div class="svc"><div class="ico" style="background:var(--acid)">🎯</div><h3>Тренажёры</h3><p>Практика с автопроверкой и понятной обратной связью.</p></div>
+      <div class="svc"><div class="ico" style="background:var(--coral-soft)">🤖</div><h3>ИИ в школе и бизнесе</h3><p>Боты-помощники, автопроверка, обучение команды.</p></div>
+      <div class="svc"><div class="ico" style="background:var(--blue-soft)">🎨</div><h3>Дизайн</h3><p>Фирменный стиль, учебные материалы, презентации.</p></div>
     </div>
   </div>
 </section>
@@ -314,14 +280,13 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 40px}
   <div class="wrap">
     <div class="sec-head">
       <div><span class="num">03</span><h2>Дизайн</h2></div>
-      <p>Графический и бренд-дизайн с 2018 года: фирменный стиль, рекламные кампании, печать и цифровые носители.</p>
+      <p>Бренд-дизайн с 2018 года.</p>
     </div>
     <div class="dgrid">
-      <!-- Сюда позже: изображения работ -->
-      <div class="dcard"><div class="art a1"></div><div class="txt"><h3>DUNKIN'</h3><p>Сезонные рекламные кампании, запуски напитков и открытия точек: постеры, соцсети, POS-материалы, оформление пространств.</p></div></div>
-      <div class="dcard"><div class="art a2"></div><div class="txt"><h3>FORZA Delivery</h3><p>Дизайн пунктов выдачи и коммуникационные материалы для сервиса доставки.</p></div></div>
+      <div class="dcard"><div class="art a1"></div><div class="txt"><h3>DUNKIN'</h3><p>Сезонные рекламные кампании и оформление точек.</p></div></div>
+      <div class="dcard"><div class="art a2"></div><div class="txt"><h3>FORZA Delivery</h3><p>Пункты выдачи и коммуникации.</p></div></div>
       <div class="dcard"><div class="art a3"></div><div class="txt"><h3>Torre Teruel</h3><p>Фирменный стиль жилого комплекса.</p></div></div>
-      <div class="dcard"><div class="art a4"></div><div class="txt"><h3>VAPA Logistics</h3><p>Ребрендинг международной логистической компании.</p></div></div>
+      <div class="dcard"><div class="art a4"></div><div class="txt"><h3>VAPA Logistics</h3><p>Ребрендинг логистической компании.</p></div></div>
     </div>
   </div>
 </section>
@@ -332,20 +297,17 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 40px}
       <div><span class="num">04</span><h2>Опыт</h2></div>
     </div>
     <div class="timeline">
-      <div class="tl"><div class="y">2026 — сейчас</div><div><h3>АО «Эдутех» / Хекслет Колледж</h3><p>Разработка онлайн-курсов и тренажёров, внедрение ИИ в учебный процесс.</p></div></div>
-      <div class="tl"><div class="y">2018 — сейчас</div><div><h3>Графический и бренд-дизайнер</h3><p>Фриланс и работа в дизайн-студии: фирменный стиль, рекламные кампании, печать. Опыт управления командой и проектами.</p></div></div>
-      <div class="tl"><div class="y">2022 — 2023</div><div><h3>Преподаватель графического дизайна</h3><p>Санкт-Петербургская академия управления городской средой, градостроительства и печати.</p></div></div>
-      <div class="tl"><div class="y">2020 — 2022</div><div><h3>Преподаватель графического дизайна</h3><p>Красноярский колледж сферы услуг и предпринимательства: фирменный стиль, инфографика, многостраничный дизайн, допечатная подготовка, моушн. Студенты — призёры профессиональных конкурсов.</p></div></div>
-      <div class="tl"><div class="y">2019 — 2020</div><div><h3>Педагог по 3D-моделированию</h3><p>Станция юных техников: Компас, AutoCAD, 3ds Max, Sculptris.</p></div></div>
-      <div class="tl"><div class="y">2019</div><div><h3>Сибирский федеральный университет</h3><p>Дизайн (декоративно-прикладное искусство и дизайн).</p></div></div>
+      <div class="tl"><div class="y">2026 — сейчас</div><div><h3>Хекслет Колледж (АО «Эдутех»)</h3><p>Онлайн-курсы, тренажёры, ИИ в обучении.</p></div></div>
+      <div class="tl"><div class="y">2018 — сейчас</div><div><h3>Бренд-дизайнер</h3><p>Фриланс и дизайн-студия, управление командой.</p></div></div>
+      <div class="tl"><div class="y">2019 — 2023</div><div><h3>Преподаватель дизайна и 3D</h3><p>Два колледжа и Станция юных техников. Студенты — призёры конкурсов.</p></div></div>
+      <div class="tl"><div class="y">2019</div><div><h3>Сибирский федеральный университет</h3><p>Дизайн.</p></div></div>
     </div>
   </div>
 </section>
 
 <div class="wrap">
   <div class="contact" id="contact">
-    <h2>Давайте сделаем обучение, которое работает</h2>
-    <p>Открыта к удалённой работе в EdTech, проектам по онлайн-курсам, внедрению ИИ и дизайну.</p>
+    <h2>Обсудим ваш проект?</h2>
     <div class="links">
       <a href="https://t.me/tukanna">Telegram</a>
       <a href="mailto:ann.malashnyak@gmail.com">ann.malashnyak@gmail.com</a>
